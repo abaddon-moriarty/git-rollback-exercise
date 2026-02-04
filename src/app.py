@@ -55,3 +55,12 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+    def update_user(self, user_id, **kwargs):
+        """Met à jour les informations d'un utilisateur"""
+        for user in self.users:
+            if user["id"] == user_id:
+                user.update(kwargs)
+                self.logger.info(f"Utilisateur mis à jour: {user['username']}")
+                return user
+        return None
